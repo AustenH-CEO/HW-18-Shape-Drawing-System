@@ -2,48 +2,45 @@
 // Austen Hernandez
 // 6/1/26
 
+using System.Drawing;
+
 public class Program
 {
     public static void Main()
     {
-        Circle circle = new Circle();
-        Rectangle rectangle = new Rectangle();
-        Triangle triangle = new Triangle();
-        circle.Draw(circle);
-        rectangle.Draw(rectangle);
-        triangle.Draw(triangle);
-
-
+        Shape circle = new Circle();
+        Shape rectangle = new Rectangle();
+        Shape triangle = new Triangle();
+        circle.Draw();
+        rectangle.Draw();
+        triangle.Draw();
     }
 
 }
 public abstract class Shape
-{ 
-    public void Draw(Shape shape)
-    {
-        Console.WriteLine("Drawing a " + shape);
-    }
+{
+    public string Name { get; set; }
+    public abstract void Draw();
 }
 public class Circle : Shape
 {
-    private double radius;
-    public double Radius
-    {
-        get { return radius; }
-        set { radius = value; }
-    }
+        public override void Draw()
+        {
+            Console.WriteLine("Drawing a Cirlce.");
+        }
 }
 public class Rectangle : Shape
 {
-    private int length;
-    private int width;
-    public int Length { get; set; }
-    public int Width { get; set; }
-
+        public override void Draw()
+        {
+            Console.WriteLine("Drawing a Rectangle.");
+        }
 }
 public class Triangle : Shape
 {
-    private double height;
-    public double Height { get; set; }
+    public override void Draw()
+    {
+        Console.WriteLine("Drawing a Triangle.");
+    }
 }
 
